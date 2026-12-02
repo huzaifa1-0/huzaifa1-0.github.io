@@ -2,11 +2,11 @@ const roles = [
   {
     role: 'Associate Software Engineer (AI/ML)',
     org: 'The Dev Corporate (TDC)',
-    meta: 'Mar 2026 to present, Lahore, Pakistan',
-    current: true,
+    meta: 'Mar 2026 to Nov 2026, Lahore, Pakistan',
+    current: false,
     tags: ['LLMs', 'Speech-to-text', 'Computer vision', 'Structured extraction', 'Text-to-query'],
     points: [
-      'Co-develop the AI layer of a cloud-based dental practice management platform for US healthcare providers, working with product and client-facing teams to turn clinical and front-office workflows into production LLM and computer vision features, and to explain model trade-offs such as accuracy, latency, and data privacy.',
+      'Co-developed the AI layer of a cloud-based dental practice management platform for US healthcare providers, working with product and client-facing teams to turn clinical and front-office workflows into production LLM and computer vision features, and to explain model trade-offs such as accuracy, latency, and data privacy.',
       "Built an AI clinical-notes feature that transcribes appointment audio with speech-to-text and uses an LLM to draft structured SOAP-style notes grounded in the patient's history and treatment plan, paired with hands-free voice charting that converts spoken findings into structured chart entries and saves them to the patient record automatically.",
       'Developed a conversational analytics assistant that lets staff ask questions about their practice in plain English; an LLM translates each question into a validated data query and returns an interactive report or dashboard, replacing manual report building.',
       'Integrated AI-assisted X-ray analysis that runs computer vision models on dental radiographs to highlight potential findings for clinician review, and feeds those findings directly into charting and treatment planning.',
