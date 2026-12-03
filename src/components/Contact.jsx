@@ -39,17 +39,28 @@ export default function Contact() {
 
   return (
     <section className="section" id="contact">
-      <div className="section__inner">
-        <div className="section__head">
-          <h2 className="section__title">Let's talk</h2>
-          <p className="section__note">Open to AI engineering roles and projects.</p>
+      <div className="wrap">
+        <div className="cta">
+          <span className="chip chip--blue" aria-hidden="true">LLM apps</span>
+          <span className="chip chip--dark" aria-hidden="true">RAG search</span>
+          <span className="chip chip--green" aria-hidden="true">Computer vision</span>
+          <h2>Got a role or project in mind? Let's build it together.</h2>
+          <p>Open to AI engineering roles and projects.</p>
+          <div className="actions actions--center">
+            <a className="btn btn--light" href={`mailto:${EMAIL}`}>
+              Send me an email
+            </a>
+            <a className="btn btn--glass" href="https://linkedin.com/in/huzaifarashid1" target="_blank" rel="noopener noreferrer">
+              Connect on LinkedIn
+            </a>
+          </div>
         </div>
-        <div className="section__body contact">
+        <div className="contact">
           <ul className="channels">
             <li className="channels__row">
               <span className="channels__label">Email</span>
               <span className="channels__value">
-                <a className="link" href={`mailto:${EMAIL}`}>
+                <a className="text-link" href={`mailto:${EMAIL}`}>
                   {EMAIL}
                 </a>
                 <button className="copy" type="button" onClick={copyEmail}>
@@ -65,7 +76,7 @@ export default function Contact() {
                 <span className="channels__label">{channel.label}</span>
                 {channel.href ? (
                   <a
-                    className="link"
+                    className="text-link"
                     href={channel.href}
                     {...(channel.external ? { target: '_blank', rel: 'noopener noreferrer' } : {})}
                   >
@@ -89,7 +100,7 @@ export default function Contact() {
             </label>
             <textarea className="form__input form__input--area" id="message" name="message" rows={5} value={form.message} onChange={onChange} required />
 
-            <button className="btn btn--primary" type="submit">
+            <button className="btn btn--primary form__send" type="submit">
               Open in email app
             </button>
             <p className="form__hint">This opens your email app with the message filled in.</p>

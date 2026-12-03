@@ -1,11 +1,11 @@
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useState } from 'react';
 
 const links = [
-  { id: 'about', label: 'About' },
+  { id: 'services', label: 'Services' },
   { id: 'work', label: 'Work' },
-  { id: 'experience', label: 'Experience' },
+  { id: 'about', label: 'About' },
   { id: 'skills', label: 'Skills' },
-  { id: 'contact', label: 'Contact' },
+  { id: 'faq', label: 'FAQ' },
 ];
 
 const resumeUrl = `${import.meta.env.BASE_URL}Huzaifa_Rashid_Resume.pdf`;
@@ -13,7 +13,7 @@ const resumeUrl = `${import.meta.env.BASE_URL}Huzaifa_Rashid_Resume.pdf`;
 function currentTheme() {
   const set = document.documentElement.dataset.theme;
   if (set === 'light' || set === 'dark') return set;
-  return window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+  return 'light';
 }
 
 function ThemeIcon({ theme }) {
@@ -43,29 +43,7 @@ function ThemeIcon({ theme }) {
 export default function Header() {
   const [active, setActive] = useState('');
   const [theme, setTheme] = useState(currentTheme);
-  const progressRef = useRef(null);
-
-  // The thin line under the header fills as the visitor scrolls down the page.
-  useEffect(() => {
-    let frame = 0;
-    const update = () => {
-      frame = 0;
-      const max = document.documentElement.scrollHeight - window.innerHeight;
-      const ratio = max > 0 ? Math.min(1, Math.max(0, window.scrollY / max)) : 0;
-      if (progressRef.current) progressRef.current.style.transform = `scaleX(${ratio})`;
-    };
-    const onScroll = () => {
-      if (!frame) frame = requestAnimationFrame(update);
-    };
-    update();
-    window.addEventListener('scroll', onScroll, { passive: true });
-    window.addEventListener('resize', onScroll);
-    return () => {
-      window.removeEventListener('scroll', onScroll);
-      window.removeEventListener('resize', onScroll);
-      if (frame) cancelAnimationFrame(frame);
-    };
-  }, []);
+  const [open, setOpen] = useState(false);
 
   useEffect(() => {
     const sections = links.map((link) => document.getElementById(link.id)).filter(Boolean);
@@ -79,16 +57,6 @@ export default function Header() {
     );
     sections.forEach((section) => observer.observe(section));
     return () => observer.disconnect();
-  }, []);
-
-  // Follow the system setting until the visitor picks a theme themselves.
-  useEffect(() => {
-    const query = window.matchMedia('(prefers-color-scheme: dark)');
-    const onChange = () => {
-      if (!document.documentElement.dataset.theme) setTheme(query.matches ? 'dark' : 'light');
-    };
-    query.addEventListener('change', onChange);
-    return () => query.removeEventListener('change', onChange);
   }, []);
 
   const toggleTheme = () => {
@@ -105,31 +73,44 @@ export default function Header() {
   const nextLabel = theme === 'dark' ? 'Switch to light theme' : 'Switch to dark theme';
 
   return (
-    <header className="site-header">
-      <div className="site-header__bar">
-        <a className="site-header__name" href="#top">
+    <header className="nav">
+      <div className="nav__pill">
+        <a className="nav__name" href="#top">
           Huzaifa Rashid
         </a>
-        <nav className="nav" aria-label="Primary">
+        <nav id="menu" className={open ? 'nav__links is-open' : 'nav__links'} aria-label="Primary">
           {links.map((link) => (
             <a
               key={link.id}
               className="nav__link"
               href={`#${link.id}`}
               aria-current={active === link.id ? 'true' : undefined}
+              onClick={() => setOpen(false)}
             >
               {link.label}
             </a>
           ))}
+          <a className="nav__link" href={resumeUrl} download="Huzaifa_Rashid_Resume.pdf">
+            Resume
+          </a>
         </nav>
         <button className="icon-btn" type="button" onClick={toggleTheme} aria-label={nextLabel} title={nextLabel}>
           <ThemeIcon theme={theme} />
         </button>
-        <a className="btn btn--small btn--primary" href={resumeUrl} download="Huzaifa_Rashid_Resume.pdf">
-          Resume
+        <a className="btn btn--dark" href="#contact">
+          Hire me
         </a>
+        <button
+          className="icon-btn nav__toggle"
+          type="button"
+          aria-expanded={open}
+          aria-controls="menu"
+          aria-label="Menu"
+          onClick={() => setOpen((v) => !v)}
+        >
+          {open ? '\u2715' : '\u2630'}
+        </button>
       </div>
-      <div className="progress" ref={progressRef} aria-hidden="true" />
     </header>
   );
 }
