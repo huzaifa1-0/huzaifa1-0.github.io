@@ -1,3 +1,5 @@
+import SectionHead from './SectionHead';
+
 const groups = [
   { title: 'Programming', items: ['Python', 'JavaScript', 'C++'] },
   {
@@ -35,29 +37,24 @@ const groups = [
 export default function Skills() {
   return (
     <section className="section" id="skills">
-      <div className="section__inner">
-        <div className="section__head">
-          <h2 className="section__title">Skills</h2>
-          <p className="section__note">The stack I reach for, grouped by the job it does.</p>
-        </div>
-        <div className="section__body">
-          <dl className="skill-groups">
-            {groups.map((group) => (
-              <div className="skill-groups__row" key={group.title}>
-                <dt className="skill-groups__title">{group.title}</dt>
-                <dd className="skill-groups__items">
-                  <ul className="tags">
-                    {group.items.map((item) => (
-                      <li className="tags__item" key={item}>
-                        {item}
-                      </li>
-                    ))}
-                  </ul>
-                </dd>
-              </div>
-            ))}
-          </dl>
-        </div>
+      <div className="wrap">
+        <SectionHead num="06" label="Skills" title="The Stack I" accent="Reach For">
+          Grouped by the job it does.
+        </SectionHead>
+        <dl className="skills">
+          {groups.map((group) => (
+            <div key={group.title}>
+              <dt>{group.title}</dt>
+              <dd>
+                <ul className="tags">
+                  {group.items.map((item) => (
+                    <li key={item}>{item}</li>
+                  ))}
+                </ul>
+              </dd>
+            </div>
+          ))}
+        </dl>
       </div>
     </section>
   );

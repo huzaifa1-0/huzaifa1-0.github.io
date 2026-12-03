@@ -1,3 +1,5 @@
+import SectionHead from './SectionHead';
+
 const principles = [
   {
     title: 'Ground every answer',
@@ -24,24 +26,20 @@ const principles = [
 export default function Approach() {
   return (
     <section className="section" id="approach">
-      <div className="section__inner">
-        <div className="section__head">
-          <h2 className="section__title">How I work</h2>
-          <p className="section__note">Four habits I bring to every AI feature.</p>
-        </div>
-        <div className="section__body">
-          <ul className="principles">
-            {principles.map((item) => (
-              <li className="principle" key={item.title}>
-                <h3 className="principle__title">{item.title}</h3>
-                <p className="principle__text">{item.text}</p>
-                <p className="principle__proof">
-                  <span className="principle__proof-label">Seen in</span> {item.proof}
-                </p>
-              </li>
-            ))}
-          </ul>
-        </div>
+      <div className="wrap">
+        <SectionHead num="05" label="How I work" title="How I" accent="Work.">
+          Four habits I bring to every AI feature.
+        </SectionHead>
+        <ol className="steps">
+          {principles.map((item, i) => (
+            <li key={item.title}>
+              <span className="steps__num">0{i + 1}</span>
+              <h3>{item.title}</h3>
+              <p>{item.text}</p>
+              <p className="steps__proof">Seen in {item.proof}</p>
+            </li>
+          ))}
+        </ol>
       </div>
     </section>
   );

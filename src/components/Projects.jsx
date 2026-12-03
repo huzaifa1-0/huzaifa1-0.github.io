@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react';
+import SectionHead from './SectionHead';
 
 const projects = [
   {
@@ -102,120 +103,76 @@ function useRepoStats(repos) {
 
 const repoList = projects.map((project) => project.repo).filter(Boolean);
 
-function StarIcon() {
-  return (
-    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" aria-hidden="true">
-      <path
-        d="m12 3.2 2.7 5.5 6 .9-4.4 4.2 1 6-5.3-2.8-5.4 2.8 1.1-6-4.4-4.2 6-.9L12 3.2Z"
-        stroke="currentColor"
-        strokeWidth="1.7"
-        strokeLinejoin="round"
-      />
-    </svg>
-  );
-}
-
-function ForkIcon() {
-  return (
-    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" aria-hidden="true">
-      <circle cx="6.5" cy="5.5" r="2.2" stroke="currentColor" strokeWidth="1.7" />
-      <circle cx="17.5" cy="5.5" r="2.2" stroke="currentColor" strokeWidth="1.7" />
-      <circle cx="12" cy="18.5" r="2.2" stroke="currentColor" strokeWidth="1.7" />
-      <path d="M6.5 7.7v1.3a2 2 0 0 0 2 2h7a2 2 0 0 0 2-2V7.7M12 11v5.3" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" />
-    </svg>
-  );
-}
-
 export default function Projects() {
   const stats = useRepoStats(repoList);
+  const [selected, setSelected] = useState(0);
 
   return (
     <section className="section" id="work">
-      <div className="section__inner">
-        <div className="section__head">
-          <h2 className="section__title">Selected work</h2>
-          <p className="section__note">Retrieval, vision and deployment, built end to end.</p>
-        </div>
-
-        <div className="section__body">
-          <ul className="projects">
-            {projects.map((project) => {
-              const repoStats = project.repo ? stats[project.repo] : undefined;
-              return (
-                <li className="project" key={project.title}>
-                  <div className="project__main">
-                    <p className="project__kind">{project.kind}</p>
-                    <h3 className="project__title">{project.title}</h3>
-                    <p className="project__headline">{project.headline}</p>
-
-                    <ul className="tags" aria-label={`${project.title} stack`}>
-                      {project.stack.map((tech) => (
-                        <li className="tags__item" key={tech}>
-                          {tech}
-                        </li>
-                      ))}
-                    </ul>
-
-                    <ol className="flow" aria-label={`${project.title} pipeline`}>
-                      {project.flow.map((step) => (
-                        <li className="flow__step" key={step}>
-                          {step}
-                        </li>
-                      ))}
-                    </ol>
-                  </div>
-
-                  <div className="project__detail">
-                    <ul className="bullets">
-                      {project.points.map((point) => (
-                        <li key={point}>{point}</li>
-                      ))}
-                    </ul>
-
-                    <div className="project__foot">
-                      {project.repo ? (
-                        <a className="link" href={`https://github.com/${project.repo}`} target="_blank" rel="noopener noreferrer">
-                          View on GitHub
-                        </a>
-                      ) : (
-                        <span className="stat">Private, company codebase</span>
-                      )}
-                      {repoStats && repoStats.stars > 0 && (
-                        <span className="stat" title="GitHub stars">
-                          <StarIcon />
-                          <span>
-                            {repoStats.stars}
-                            <span className="sr-only"> GitHub stars</span>
-                          </span>
-                        </span>
-                      )}
-                      {repoStats && repoStats.forks > 0 && (
-                        <span className="stat" title="GitHub forks">
-                          <ForkIcon />
-                          <span>
-                            {repoStats.forks}
-                            <span className="sr-only"> GitHub forks</span>
-                          </span>
-                        </span>
-                      )}
-                    </div>
-                  </div>
-                </li>
-              );
-            })}
-          </ul>
-          <p className="more">
-            More repositories on{' '}
-            <a className="link" href="https://github.com/huzaifa1-0?tab=repositories" target="_blank" rel="noopener noreferrer">
-              GitHub
-            </a>{' '}
-            and{' '}
-            <a className="link" href="https://www.kaggle.com/huzaifa10" target="_blank" rel="noopener noreferrer">
-              Kaggle
+      <div className="wrap">
+        <SectionHead
+          num="04"
+          label="My work"
+          title="AI Systems Built for"
+          accent="Real Workflows"
+          action={
+            <a className="btn btn--primary" href="https://github.com/huzaifa1-0?tab=repositories" target="_blank" rel="noopener noreferrer">
+              Explore on GitHub →
             </a>
-            .
-          </p>
-        </div>
+          }
+        >
+          Retrieval, vision and deployment, built end to end. Pick a project to see how it works.
+        </SectionHead>
+
+        <ul className="work">
+          {projects.map((project, i) => {
+            const open = i === selected;
+            const repoStats = project.repo ? stats[project.repo] : undefined;
+            return (
+              <li className={open ? 'work__item is-open' : 'work__item'} key={project.title}>
+                <h3>
+                  <button type="button" aria-expanded={open} onClick={() => setSelected(i)}>
+                    <span className="work__num">0{i + 1}</span>
+                    {project.title}
+                  </button>
+                </h3>
+                <div className="work__info" hidden={!open}>
+                  <p className="work__kind">{project.kind}</p>
+                  <p>{project.headline}</p>
+                  <ul className="tags">
+                    {project.stack.map((tech) => (
+                      <li key={tech}>{tech}</li>
+                    ))}
+                  </ul>
+                  <p className="work__foot">
+                    {project.repo ? (
+                      <a href={`https://github.com/${project.repo}`} target="_blank" rel="noopener noreferrer">
+                        View on GitHub →
+                      </a>
+                    ) : (
+                      <span>Private, company codebase</span>
+                    )}
+                    {repoStats?.stars > 0 && <span>★ {repoStats.stars} stars</span>}
+                    {repoStats?.forks > 0 && <span>{repoStats.forks} forks</span>}
+                  </p>
+                </div>
+                <div className="work__panel" hidden={!open}>
+                  <p className="work__panel-title">{project.title}</p>
+                  <ol className="flow" aria-label={`${project.title} pipeline`}>
+                    {project.flow.map((step) => (
+                      <li key={step}>{step}</li>
+                    ))}
+                  </ol>
+                  <ul className="work__points">
+                    {project.points.map((point) => (
+                      <li key={point}>{point}</li>
+                    ))}
+                  </ul>
+                </div>
+              </li>
+            );
+          })}
+        </ul>
       </div>
     </section>
   );

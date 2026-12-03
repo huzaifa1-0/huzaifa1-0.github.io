@@ -9,40 +9,41 @@ const facts = [
 export default function Hero() {
   return (
     <section className="hero" id="top">
-      <div className="hero__inner">
+      <div className="float float--left" aria-hidden="true">
+        <strong>LLM and RAG systems</strong>
+        <span>LangChain, FAISS, FastAPI</span>
+      </div>
+      <div className="float float--right" aria-hidden="true">
+        <strong>Computer vision</strong>
+        <span>OpenCV, TensorFlow, VGG</span>
+      </div>
+
+      <div className="wrap hero__inner">
+        <p className="pill">Huzaifa Rashid, AI Engineer</p>
+        <h1 className="hero__title">
+          AI Engineering <em className="mark">Built for Production.</em>
+        </h1>
+        <p className="hero__text">
+          I build LLM, RAG and computer vision systems that hold up in production. I turn messy real-world workflows into
+          reliable AI features and spell out the trade-offs between accuracy, latency and data privacy.
+        </p>
+        <div className="actions actions--center">
+          <a className="btn btn--primary" href="#work">
+            View my work →
+          </a>
+          <a className="btn btn--ghost" href={resumeUrl} download="Huzaifa_Rashid_Resume.pdf">
+            Download resume
+          </a>
+        </div>
         <p className="status">
           <span className="status__dot" aria-hidden="true" />
           Open to AI engineering roles
         </p>
-        <h1 className="hero__name">
-          <span className="hero__line">Huzaifa</span> <span className="hero__line">Rashid</span>
-        </h1>
-
-        <div className="hero__lower">
-          <p className="hero__role">
-            AI Engineer building LLM, RAG and computer vision systems that hold up in production.
-          </p>
-          <div className="hero__side">
-            <p className="hero__bio">
-              I turn messy real-world workflows into reliable AI features, from retrieval and structured extraction to
-              model deployment, and I spell out the trade-offs between accuracy, latency and data privacy.
-            </p>
-            <div className="hero__actions">
-              <a className="btn btn--primary" href={resumeUrl} download="Huzaifa_Rashid_Resume.pdf">
-                Download resume
-              </a>
-              <a className="btn btn--ghost" href="#work">
-                View my work
-              </a>
-            </div>
-          </div>
-        </div>
-
         <dl className="facts">
           {facts.map((fact) => (
-            <div className="facts__item" key={fact.term}>
-              <dt className="facts__term">{fact.term}</dt>
-              <dd className="facts__value">{fact.value}</dd>
+            <div key={fact.term}>
+              <dt>{fact.term}</dt>
+              <dd>{fact.value}</dd>
             </div>
           ))}
         </dl>

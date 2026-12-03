@@ -30,47 +30,46 @@ const roles = [
 
 export default function Experience() {
   return (
-    <section className="section" id="experience">
-      <div className="section__inner">
-        <div className="section__head">
-          <h2 className="section__title">Experience</h2>
-          <p className="section__note">Shipping AI features for real users and clients.</p>
+    <section className="band" id="about">
+      <div className="wrap">
+        <div className="band__head">
+          <p className="head__label">About me</p>
+          <h2 className="head__title">
+            The Person Behind <em className="underline">the Work</em>
+          </h2>
+          <p>
+            Computer Science graduate based in Lahore, shipping AI features for real users and clients.
+          </p>
         </div>
-        <div className="section__body">
-          <ol className="timeline">
-            {roles.map((item) => (
-              <li className="timeline__item" key={item.role}>
-                <div className="timeline__head">
-                  <div className="timeline__top">
-                    <h3 className="timeline__role">{item.role}</h3>
-                    {item.current && <span className="badge">Current</span>}
-                  </div>
-                  <p className="timeline__org">{item.org}</p>
-                  <p className="timeline__meta">{item.meta}</p>
-                  <ul className="tags" aria-label="Technologies">
-                    {item.tags.map((tag) => (
-                      <li className="tags__item" key={tag}>
-                        {tag}
-                      </li>
-                    ))}
-                  </ul>
-                </div>
-                <div className="timeline__body">
-                  <ul className="bullets">
-                    {item.points.map((point) => (
-                      <li key={point}>{point}</li>
-                    ))}
-                  </ul>
-                  {item.link && (
-                    <a className="link" href={item.link} target="_blank" rel="noopener noreferrer">
-                      View repository
-                    </a>
-                  )}
-                </div>
-              </li>
-            ))}
-          </ol>
-        </div>
+        <ol className="roles">
+          {roles.map((item) => (
+            <li className="role" key={item.role}>
+              <p className="role__org">{item.org}</p>
+              <h3>{item.role}</h3>
+              <p className="role__meta">{item.meta}</p>
+              <ul className="role__points">
+                {item.points.map((point) => (
+                  <li key={point}>{point}</li>
+                ))}
+              </ul>
+              <ul className="tags">
+                {item.tags.map((tag) => (
+                  <li key={tag}>{tag}</li>
+                ))}
+              </ul>
+              {item.link && (
+                <a href={item.link} target="_blank" rel="noopener noreferrer">
+                  View repository →
+                </a>
+              )}
+            </li>
+          ))}
+          <li className="role">
+            <p className="role__org">University of the Punjab</p>
+            <h3>BS Computer Science</h3>
+            <p className="role__meta">2022 to 2026, Lahore, Pakistan</p>
+          </li>
+        </ol>
       </div>
     </section>
   );
